@@ -80,3 +80,28 @@
   </script>
 </body>
 </html>
+<script>
+// Sự kiện khi tải trang
+window.onload = function() {
+    alert("Chào mừng bạn đến với thư viện ảnh của tôi!");
+};
+
+// Sự kiện khi di chuột qua ảnh
+document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("mouseover", function() {
+        this.style.border = "3px solid blue";   // viền xanh khi hover
+    });
+    img.addEventListener("mouseout", function() {
+        this.style.border = "none";             // bỏ viền khi rời chuột
+    });
+});
+
+// Sự kiện khi nhấn phím (ví dụ Enter để phóng to ảnh)
+document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            alert("Bạn vừa chọn ảnh: " + this.alt);
+        }
+    });
+});
+</script>
